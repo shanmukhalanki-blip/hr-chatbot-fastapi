@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.chat import router as chat_router
 from app.api.manager import router as manager_router
+from app.api.auth import router as auth_router
 
 app = FastAPI(
     title="Internal HR Chatbot",
@@ -18,9 +19,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Routers
+app.include_router(auth_router)
 app.include_router(chat_router, prefix="/chat")
 app.include_router(manager_router)
 
 @app.get("/")
 def root():
     return {"status": "HR Bot running"}
+

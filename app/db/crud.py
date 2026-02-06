@@ -51,3 +51,27 @@ def reject_leave(db, leave_id):
 
     return "Leave rejected."
 
+from app.db.models import LeaveRequest
+
+
+def get_pending_leave_requests(db):
+    return (
+        db.query(LeaveRequest)
+        .filter(LeaveRequest.status == "PENDING")
+        .all()
+    )
+
+
+def approve_leave_request(db, leave_id: int):
+    leave = (
+        db.query(LeaveRequest)
+        .filter(LeaveRequest.id == leave_id)
+        .first()
+    )
+
+    if not leave:
+        return None
+
+    leave.status = "APPROVED"
+    db.commit()
+    return leave
